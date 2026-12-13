@@ -285,6 +285,7 @@ class TestPatterns(unittest.TestCase):
             "{}",
             '[{"category": "bogus", "pattern": "x"}]',
             '[{"category": "human_in_loop", "pattern": "("}]',
+            '[{"category": "human_in_loop", "pattern": "a{4294967296}"}]',
         ):
             with self.assertRaises(ValueError, msg=text):
                 load_patterns(self._write("bad.json", text))

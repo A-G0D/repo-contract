@@ -140,7 +140,7 @@ def load_patterns(source: str) -> dict[str, tuple[str, ...]]:
             raise ValueError(f"{source!r} entry {i}: pattern must be a non-empty string")
         try:
             re.compile(pattern)
-        except (re.error, RecursionError) as exc:  # deeply nested groups overflow re's compiler
+        except (re.error, OverflowError, RecursionError) as exc:
             raise ValueError(f"{source!r} entry {i}: bad regex: {exc}") from exc
         extra[entry["category"]].append(pattern)
     return {c: tuple(v) for c, v in extra.items()}
