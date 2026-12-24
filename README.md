@@ -115,7 +115,8 @@ language support, and wording they do not cover is reported as `unknown`.
 
 - **AI policy** — category, evidence quotes, whether disclosure is required, and which docs were read. Sentences that may be an AI ban are listed as `review_sentences` for a human to check; they never change the category or exit code.
 - **Commands** — test / lint / build commands mined from `.github/workflows/*` and contribution docs
-  (raw YAML text, no YAML parser needed).
+  (raw YAML text, no YAML parser needed). Includes Python package builds such as
+  `python -m build`, `python3 -m build`, `uv build` and `poetry build`.
 - **Commit style** — `conventional`, `imperative`, `freeform` or `unknown`, with sample subjects and
   ratios from the last 80 commits (requires `git`; absent history reports `unknown`).
 - **PR rules** — issue-before-PR, DCO sign-off, CLA requirement, changelog requirement, PR-template

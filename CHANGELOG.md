@@ -13,6 +13,10 @@ All notable changes to this project are documented here. The format is based on
 - `scan --patterns FILE|es|de`: opt-in extra policy patterns from a JSON file, plus shipped Spanish
   and German sets. Bad files exit 2. The English default is unchanged. (#4)
 
+### Fixed
+- Recognize Python package build commands (`python -m build`, `python3 -m build`, `uv build`,
+  and `poetry build`) when mining CI and contribution docs.
+
 ### Planned
 - Additional document names.
 - Optional `--require-clean` check that verifies the repository has a README, CONTRIBUTING and CI
