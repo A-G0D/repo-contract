@@ -80,6 +80,9 @@ LINT_HINT = (
     r"(lint|ruff|black|flake8|eslint|prettier|clippy|mypy|pyright|rustfmt|go vet|pre-commit)"
 )
 BUILD_HINT = r"(build|tsc|cargo build|go build|compile)"
+# These package builders have no token from CMD_TOKENS. Match their exact
+# subcommand/module rather than treating any Python/uv/Poetry command as a build.
+PYTHON_PACKAGE_BUILD = re.compile(r"^(?:python3?\s+-m\s+build|(?:uv|poetry)\s+build)(?:\s|$)")
 
 CONVENTIONAL = re.compile(
     r"^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?:\s", re.I
@@ -111,7 +114,9 @@ def _command_candidates(text: str) -> list[str]:
         first = line.split()[0]
         if first not in CMD_START:
             continue
-        if not any(token in line.lower() for token in CMD_TOKENS):
+        if not (
+            any(token in line.lower() for token in CMD_TOKENS) or PYTHON_PACKAGE_BUILD.match(line)
+        ):
             continue
         candidates.append(line)
     return candidates

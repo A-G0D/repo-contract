@@ -154,6 +154,42 @@ class TestCommands(unittest.TestCase):
         self.assertIn("python -m pytest -q", commands["test"])
         self.assertIn("python -m ruff check .", commands["lint"])
 
+    def test_python_package_build_commands_from_workflow(self):
+        workflow = os.path.join(self.repo, ".github", "workflows", "package.yml")
+        with open(workflow, "w", encoding="utf-8") as fh:
+            fh.write("""name: package
+jobs:
+  build:
+    steps:
+      - run: python -m build --wheel
+      - run: python3 -m build --sdist
+      - run: uv build
+      - run: poetry build
+      - run: python -m build_helper
+      - run: uv build-helper
+      - run: poetry build-helper
+      # - run: python -m build --skip-dependency-check
+""")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "repo_contract",
+                "scan",
+                "--repo",
+                self.repo,
+                "--format",
+                "json",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertEqual(
+            json.loads(result.stdout)["commands"]["build"],
+            ["python -m build --wheel", "python3 -m build --sdist", "uv build", "poetry build"],
+        )
+
     def test_docs_commands_as_fallback(self):
         docs = "Run `pytest -q` and `ruff check .` in the repository root.\n"
         commands = extract_commands(self.repo, docs)
