@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+- Scans preserve accented commit subjects even when Git is configured to display logs in another encoding.
+
 ### Added
 - `ai_policy.evidence_snippets` (every matched snippet, document order) and
   `ai_policy.evidence_sha256` (hash of each). `evidence` is unchanged: the first snippet. Text output

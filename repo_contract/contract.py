@@ -152,9 +152,10 @@ def detect_commit_style(repo: str) -> dict:
     """Mine the last 80 commit subjects for conventional/imperative style."""
     try:
         proc = subprocess.run(
-            ["git", "-C", repo, "log", "--format=%s", "-80"],
+            ["git", "-C", repo, "log", "--encoding=UTF-8", "--format=%s", "-80"],
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=30,
         )
     except (OSError, subprocess.TimeoutExpired):
