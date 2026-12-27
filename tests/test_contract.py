@@ -180,6 +180,17 @@ class TestContract(unittest.TestCase):
         self.assertEqual(contract["commit_style"]["style"], "conventional")
         self.assertIn("Contribution contract", render_markdown(contract))
 
+    def test_commit_samples_ignore_git_log_output_encoding(self):
+        repo = make_repo(self.tmp)
+        subject = "fix: réparer le résumé"
+        git_commit(repo, subject)
+        subprocess.run(
+            ["git", "-C", repo, "config", "i18n.logOutputEncoding", "ISO-8859-1"], check=True
+        )
+        style = build_contract(repo)["commit_style"]
+        self.assertEqual(style["samples"], [subject])
+        self.assertEqual(style["style"], "conventional")
+
     def test_forbidden_contract(self):
         repo = make_repo(self.tmp, forbidden=True)
         git_commit(repo, "Initial commit")
