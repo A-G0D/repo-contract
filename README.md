@@ -69,6 +69,7 @@ returns one of:
 | `ai_mentioned` | AI is mentioned, no explicit allow/forbid rule found | allowed, ask maintainers if unsure |
 | `unknown` | no AI policy found | allowed |
 
+A statement that fully automated contributions are accepted does not trigger the refusal gate.
 The matched text is quoted as evidence. Classification is regex matching: if a quote looks
 ambiguous, read the document it came from.
 

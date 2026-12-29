@@ -29,7 +29,7 @@ FORBIDDEN_PATTERNS: tuple[str, ...] = (
     r"(not allowed|prohibited|not accepted)",
     r"do not (submit|open|create) (pull requests?|prs?|issues?) (with|using|from) AI",
     r"fully (automated|autonomous) (agents?|contributions?) "
-    r"(are|will be) (not )?(accepted|allowed|rejected|closed)",
+    r"(are|will be) (not (accepted|allowed)|rejected|closed)\b",
     r"(no|without) (AI|LLM)[- ](generated|assisted) (contributions?|pull requests?)",
 )
 

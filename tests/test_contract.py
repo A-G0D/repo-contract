@@ -140,6 +140,21 @@ class TestPolicy(unittest.TestCase):
         text = "Fully automated agents will be rejected.\n"
         self.assertEqual(classify(text)["category"], "forbidden_autonomous")
 
+    def test_fully_automated_policy_polarity(self):
+        for phrase in ("are allowed", "will be accepted", "are not rejected", "are not closed"):
+            with self.subTest(phrase=phrase):
+                result = classify(f"Fully automated contributions {phrase}.")
+                self.assertTrue(result["agent_contributions_allowed"])
+        for phrase in ("are not allowed", "are not accepted", "are rejected", "will be closed"):
+            with self.subTest(phrase=phrase):
+                result = classify(f"Fully automated contributions {phrase}.")
+                self.assertFalse(result["agent_contributions_allowed"])
+        ambiguous = classify(
+            "Our AI policy explains how fully automated contributions are discussed."
+        )
+        self.assertEqual(ambiguous["category"], "ai_mentioned")
+        self.assertTrue(ambiguous["agent_contributions_allowed"])
+
 
 class TestCommands(unittest.TestCase):
     def setUp(self):
